@@ -255,7 +255,9 @@ footer p{color:var(--sub);margin-top:12px}
 
 <script>
 /* ===== 設定 ===== */
-const ORDER_URL = "https://liff.line.me/2013468348-wki9B7AW";
+// リッチメニューのリンクに ?shop=1 / ?shop=2 を付けると、予約ページにもその店が引き継がれます
+const SHOP = (new URLSearchParams(location.search).get("shop") || "").replace(/[^0-9]/g, "");
+const ORDER_URL = "https://mameyahiddenlodge.github.io/mameya-hidden-lodge/" + (SHOP ? "?shop=" + SHOP : "");
 
 /* 焙煎度(現在は3段階。増やす・名前を変える場合はここだけ編集) */
 const ROASTS = [
@@ -377,7 +379,7 @@ const cafe = [
 
 /* ===== 描画 ===== */
 /* 注文ページの該当商品を直接開くURL。?bean=商品ID(&roast=0浅/1中/2深。シングルオリジンのみ) */
-const beanUrl = b => ORDER_URL + "?bean=" + b.id +
+const beanUrl = b => ORDER_URL + (SHOP ? "&" : "?") + "bean=" + b.id +
   (b.roasts ? "&roast=" + ROASTS.findIndex(r => r.key === state.roast) : "");
 const yen = n => "¥" + n.toLocaleString("ja-JP");
 const state = {roast:"medium", tag:"all"};
